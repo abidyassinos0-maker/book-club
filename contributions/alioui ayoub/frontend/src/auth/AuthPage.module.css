@@ -1,0 +1,49 @@
+.page { min-height:100vh; background:#faf8f3; color:#233d61; display:flex; flex-direction:column; }
+.brandBar { min-height:70px; padding:0 clamp(20px,6vw,90px); display:flex; align-items:center; justify-content:space-between; gap:16px; background:#fff; border-bottom:1px solid #e9edf1; }
+.brand { display:flex; align-items:center; gap:9px; color:#1b5e9d; text-decoration:none; font-size:18px; }.brand span { display:grid; place-items:center; width:31px; height:31px; border-radius:10px; background:#164b83; color:white; }.brand b { font-weight:800; }.brand small { margin-left:3px; color:#8190a2; font-size:10px; }
+.brandActions { display:flex; align-items:center; gap:12px; }
+.themeControl { padding:9px 12px; border:1px solid #e2d8c7; border-radius:999px; color:#16324f; background:#f8f4ec; font:inherit; font-size:11px; font-weight:700; cursor:pointer; }
+.backLink,.catalogLink { border:0; background:none; color:#175b98; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }.backLink:hover,.catalogLink:hover { text-decoration:underline; }
+.authWrap { width:min(100% - 48px,1140px); margin:44px auto 32px; flex:1; }
+.intro { display:flex; align-items:center; justify-content:space-between; gap:28px; margin-bottom:26px; }.introCopy { min-width:0; }.eyebrow { margin:0 0 8px; color:#66856e; font-size:10px; letter-spacing:.15em; font-weight:800; }.intro h1 { margin:0 0 8px; color:#175a98; font:700 clamp(29px,3.2vw,41px) "Playfair Display",Georgia,serif; letter-spacing:-.6px; }.introCopy > p:last-child { margin:0; color:#6f7f94; font-size:14px; }
+.welcomeArt { position:relative; flex:0 0 230px; display:grid; justify-items:center; padding:5px 15px 10px; border:1px solid #dce7e9; border-radius:18px; background:radial-gradient(ellipse at 50% 100%,#e5efea 0,transparent 60%),linear-gradient(135deg,#f4f7f7,#fffdf8); box-shadow:0 8px 20px #2445610b; }
+.welcomeArt svg { width:170px; height:116px; filter:drop-shadow(0 7px 8px #1b45661c); }
+.turningPage { transform-box:fill-box; transform-origin:left center; animation:turnBookPage 5.2s ease-in-out infinite; }
+@keyframes turnBookPage { 0%,24% { transform:perspective(520px) rotateY(0deg); } 47%,61% { transform:perspective(520px) rotateY(-155deg); } 82%,100% { transform:perspective(520px) rotateY(0deg); } }
+@media(prefers-reduced-motion:reduce) { .turningPage { animation:none; } }
+.welcomeArt p { margin:0; color:#416783; font:700 12px "Playfair Display",Georgia,serif; }
+.artSparkle { position:absolute; top:13px; right:17px; color:#d49a4b; font-size:18px; }
+.columns { display:grid; grid-template-columns:1.12fr .88fr; align-items:start; gap:22px; }
+.card { padding:27px; border:1px solid #e8e3d9; border-radius:18px; background:#fff; box-shadow:0 9px 26px #20395d0c; }.card h2 { margin:0 0 7px; color:#173f70; font:700 22px "Playfair Display",Georgia,serif; }.cardIntro { margin:0 0 19px; color:#78869a; font-size:12px; }
+.card form { display:grid; gap:13px; }.row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }.card label { display:grid; gap:7px; color:#435570; font-size:11px; font-weight:700; }.card input { min-width:0; width:100%; height:42px; padding:0 12px; border:1px solid #e0e5eb; border-radius:9px; background:#fffefa; color:#233d61; font:inherit; font-size:13px; transition:border-color .16s,box-shadow .16s; }.card input:focus { outline:0; border-color:#4f8cc3; box-shadow:0 0 0 3px #1761a015; }.card input::placeholder { color:#a5b0be; font-weight:400; }
+.helper,.cardFoot { margin:0; color:#7c899b; font-size:10px; line-height:1.55; }.primary { min-height:44px; border:0; border-radius:10px; background:#165d9e; color:white; font:inherit; font-size:12px; font-weight:750; cursor:pointer; transition:background .16s,transform .16s,box-shadow .16s; }.primary:hover { background:#114c83; transform:translateY(-1px); box-shadow:0 5px 13px #114c8328; }.primary:disabled { opacity:.65; cursor:wait; transform:none; }.error,.success { margin:0; padding:10px 12px; border-radius:9px; font-size:11px; line-height:1.45; }.error { color:#b44444; background:#fff2ef; }.success { color:#2e7750; background:#eff8f0; }.cardFoot { margin:16px 0 10px; }.catalogLink { padding:0; font-size:11px; }
+.footer { padding:8px 20px 20px; text-align:center; color:#8793a0; font-size:10px; letter-spacing:.08em; }.bookshelf { height:59px; display:flex; align-items:flex-end; justify-content:center; gap:3px; margin:0 auto 10px; border-bottom:4px solid #c9ad7a; width:min(100%,330px); }.bookshelf i { display:block; width:10px; border-radius:3px 3px 0 0; background:#16538c; box-shadow:inset 2px 0 #ffffff42; }.bookshelf i:nth-child(5n+2) { background:#d28a3b; }.bookshelf i:nth-child(5n+3) { background:#34736a; }.bookshelf i:nth-child(5n+4) { background:#852c4d; }.bookshelf i:nth-child(5n) { background:#7962a5; }
+@media(max-width:780px) { .columns { grid-template-columns:1fr; }.authWrap { margin-top:30px; }.brand small { display:none; }.welcomeArt { flex-basis:190px; }.welcomeArt svg { width:145px; } }
+@media(max-width:560px) { .intro { align-items:flex-start; flex-direction:column; gap:16px; }.welcomeArt { width:100%; min-height:110px; grid-template-columns:1fr auto; justify-items:start; align-items:center; padding:10px 18px; }.welcomeArt svg { grid-column:2; grid-row:1/3; width:120px; height:90px; }.welcomeArt p { grid-column:1; grid-row:1/3; }.artSparkle { right:16px; top:8px; } }
+@media(max-width:480px) { .row { grid-template-columns:1fr; }.card { padding:20px; }.brandBar { padding-inline:16px; }.backLink { font-size:11px; }.authWrap { width:calc(100% - 28px); } }
+
+.page { background:#f8f4ec; color:#16324f; }
+.brandBar { background:#fffdf8; border-color:#e8dfd0; }
+.intro h1 { color:#16324f; }
+.eyebrow { color:#28766f; }
+.primary { background:#28766f; }.primary:hover { background:#205f59; }
+.welcomeArt { border-color:#e8dfd0; background:radial-gradient(ellipse at 50% 100%,#e5efea 0,transparent 60%),linear-gradient(135deg,#f3efe6,#fffdf8); }
+
+:global([data-theme="dark"]) .page { background:#0f1e2b; color:#eee5d7; }
+:global([data-theme="dark"]) .brandBar { background:#14283a; border-color:#294252; }
+:global([data-theme="dark"]) .brand { color:#f4ead8; }
+:global([data-theme="dark"]) .brand small,
+:global([data-theme="dark"]) .introCopy > p:last-child,
+:global([data-theme="dark"]) .cardIntro,
+:global([data-theme="dark"]) .helper,
+:global([data-theme="dark"]) .cardFoot { color:#bdc9ca; }
+:global([data-theme="dark"]) .intro h1,
+:global([data-theme="dark"]) .card h2 { color:#f4ead8; }
+:global([data-theme="dark"]) .card { border-color:#2a4250; background:#172b3a; }
+:global([data-theme="dark"]) .card label { color:#d4d9d4; }
+:global([data-theme="dark"]) .card input { border-color:#3b515e; background:#102330; color:#f1eadf; }
+:global([data-theme="dark"]) .welcomeArt { border-color:#35505a; background:linear-gradient(135deg,#193443,#172b3a); }
+:global([data-theme="dark"]) .welcomeArt p,
+:global([data-theme="dark"]) .backLink,
+:global([data-theme="dark"]) .catalogLink { color:#c6ded1; }
+:global([data-theme="dark"]) .themeControl { border-color:#3b5662; background:#20394a; color:#f4e7cf; }
