@@ -1,0 +1,22 @@
+# Dependencies and generated build output, including nested contribution copies
+**/node_modules/
+**/dist/
+**/target/
+
+# Local environment settings and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Uploaded books and covers are local user data
+**/uploads/
+
+# Local IDE and operating-system files
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log

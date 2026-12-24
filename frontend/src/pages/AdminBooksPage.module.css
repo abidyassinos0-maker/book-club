@@ -1,0 +1,17 @@
+.page { min-height: 65vh; color: #273951; background: #faf8f3; }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 38px clamp(24px, 7vw, 112px); color: white; background: linear-gradient(112deg, #173d73, #1767a5); }
+.hero p { margin: 0 0 7px; color: #dce9f9; font-size: 10px; letter-spacing: .16em; font-weight: 700; }
+.hero h1 { margin: 0 0 7px; font: 700 clamp(30px, 3vw, 42px) "Playfair Display", Georgia, serif; }
+.hero span { color: #dce9f9; font-size: 14px; }
+.hero strong { flex: none; padding: 9px 15px; border-radius: 99px; color: #194e83; background: white; font-size: 12px; }
+.content { width: min(1120px, calc(100% - 48px)); margin: 32px auto 55px; }
+.search { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 15px; border: 1px solid #dfe5eb; border-radius: 13px; background: white; color: #6d8197; }
+.search span { font-size: 24px; }.search input { width: 100%; padding: 14px 0; border: 0; outline: 0; color: #273951; background: transparent; font: inherit; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.card { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 15px; border: 1px solid #e9e4d9; border-radius: 15px; background: white; box-shadow: 0 8px 25px #173e710b; }
+.card > :first-child { width: 58px; height: 78px; }
+.info { min-width: 0; }.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #39704d; font-size: 10px; }.top span { padding: 4px 8px; border-radius: 99px; background: #e9f5ed; font-weight: 700; }.top small { color: #758398; }
+.info h2 { overflow: hidden; margin: 7px 0 3px; color: #194e83; font: 700 17px "Playfair Display", Georgia, serif; text-overflow: ellipsis; white-space: nowrap; }.info p { margin: 0; color: #65738a; font-size: 12px; }
+.card button { padding: 9px 11px; border: 1px solid #e6b9b5; border-radius: 9px; color: #a93226; background: white; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }.card button:hover { background: #fff2f0; }.card button:disabled { opacity: .6; cursor: wait; }
+.empty { padding: 35px 22px; border: 1px dashed #cdd8e5; border-radius: 14px; color: #65738a; background: #fff; text-align: center; }
+@media (max-width: 600px) { .content { width: calc(100% - 28px); }.hero { align-items: flex-start; flex-direction: column; padding: 28px 22px; }.card { grid-template-columns: 52px minmax(0, 1fr); }.card > :first-child { width: 48px; height: 65px; }.card button { grid-column: 1 / -1; } }

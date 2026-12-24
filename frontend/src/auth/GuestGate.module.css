@@ -1,0 +1,15 @@
+.backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(18,43,72,.48);backdrop-filter:blur(3px)}
+.dialog{position:relative;width:min(100%,440px);padding:36px;border:1px solid #eee5d7;border-radius:20px;background:#fffdf9;box-shadow:0 24px 70px #122b4838;text-align:center;color:#233d61}
+.close{position:absolute;top:12px;right:15px;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#60728a;font-size:28px;cursor:pointer}
+.close:hover{background:#edf3f8}
+.icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 16px;border-radius:15px;background:#175d9e;color:white;font-size:25px}
+.eyebrow{margin:0 0 8px;color:#64816a;font-size:11px;font-weight:750;letter-spacing:.14em}
+.dialog h2{margin:0 0 12px;color:#174f87;font-size:25px}
+.dialog p:not(.eyebrow){margin:0;color:#687993;font-size:14px;line-height:1.65}
+.actions{display:grid;gap:10px;margin-top:25px}
+.primary,.secondary{min-height:44px;padding:10px 16px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}
+.primary{border:1px solid #165e9f;background:#165e9f;color:white}
+.primary:hover{background:#0f4d87}
+.secondary{border:1px solid #cbd9e8;background:white;color:#17578f}
+.secondary:hover{background:#f0f6fc}
+@media(max-width:480px){.dialog{padding:32px 22px}}

@@ -1,0 +1,17 @@
+.shelf { margin-top: 15px; padding-top: 13px; border-top: 1px solid #e7e6df; }
+.shelf h4 { margin: 0 0 9px; color: #16324f; font: 700 15px "Playfair Display", Georgia, serif; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.book { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px; border: 1px solid #e7e9e6; border-radius: 11px; background: #fffdf8; }
+.cover, .fallback { flex: none; width: 44px; height: 64px; border-radius: 4px; object-fit: cover; box-shadow: 0 3px 9px #16324f1c; }
+.fallback { display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #438f83, #16324f); font: 700 17px Georgia, serif; }
+.info { display: grid; min-width: 0; gap: 3px; }
+.info strong, .info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.info strong { color: #16324f; font: 700 12px "Playfair Display", Georgia, serif; }
+.info span { color: #6b7a83; font-size: 10px; }
+.info button, .info a { justify-self: start; margin-top: 3px; padding: 0; border: 0; color: #28766f; background: transparent; font: inherit; font-size: 10px; font-weight: 750; text-decoration: none; cursor: pointer; }
+.info button:hover, .info a:hover { text-decoration: underline; }
+[data-theme="dark"] .shelf { border-color: #344b58; }
+[data-theme="dark"] .shelf h4, [data-theme="dark"] .info strong { color: #f4ead8; }
+[data-theme="dark"] .book { border-color: #344b58; background: #102330; }
+[data-theme="dark"] .info span { color: #c2cccb; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }

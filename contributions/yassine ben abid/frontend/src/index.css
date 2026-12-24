@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+:root {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+  color: #16324f;
+  background: #f8f4ec;
+  font-size: 14px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+button {
+  font: inherit;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #6fa8d5;
+  outline-offset: 2px;
+}
+::selection {
+  background: #d4a45455;
+  color: #16324f;
+}
+
+html { color-scheme: light; scroll-behavior: smooth; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button, input, select, textarea { accent-color: #28766f; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* Shared dark surfaces cover every existing route, including the standalone pages. */
+[data-theme="dark"] { color-scheme: dark; background: #0f1e2b; color: #eee5d7; }
+[data-theme="dark"] [class*="page"] { background-color: #0f1e2b; color: #eee5d7; }
+[data-theme="dark"] [class*="panel"],
+[data-theme="dark"] [class*="card"],
+[data-theme="dark"] [class*="list"],
+[data-theme="dark"] [class*="create"],
+[data-theme="dark"] [class*="detail"],
+[data-theme="dark"] [class*="workspace"] { border-color: #2a4250; background-color: #172b3a; color: #eee5d7; }
+[data-theme="dark"] [class*="page"] :is(h1, h2, h3, h4) { color: #f4ead8; }
+[data-theme="dark"] [class*="page"] :is(p, label, small, td, th, li, blockquote, cite) { color: #c2cccb; }
+[data-theme="dark"] [class*="page"] input,
+[data-theme="dark"] [class*="page"] textarea,
+[data-theme="dark"] [class*="page"] select { border-color: #3b515e; background-color: #102330; color: #f1eadf; }
+[data-theme="dark"] [class*="primary"] { border-color: #34877b; background-color: #28766f; color: #fff; }
+[data-theme="dark"] [class*="secondary"],
+[data-theme="dark"] [class*="detailButton"] { border-color: #49616a; background-color: #20394a; color: #d8e8df; }
+[data-theme="dark"] [class*="banner"],
+[data-theme="dark"] [class*="hero"] { background-image: linear-gradient(115deg, #102536, #173e49 58%, #205b56); }
+[data-theme="dark"] [class*="notice"],
+[data-theme="dark"] [class*="empty"] { border-color: #344b58; background-color: #172b3a; color: #c6d0d0; }

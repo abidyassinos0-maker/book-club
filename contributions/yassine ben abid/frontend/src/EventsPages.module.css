@@ -1,0 +1,74 @@
+.eventsPage {
+  min-height: calc(100vh - 70px);
+  color: #273951;
+  background: #faf8f2;
+}
+
+.banner {
+  padding: 34px clamp(24px, 6vw, 92px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: white;
+  background: linear-gradient(105deg, #153b70, #1761a0);
+}
+
+.banner h1 { margin: 2px 0 5px; font-size: clamp(29px, 3.4vw, 42px); }
+.banner p:not(.eyebrow) { margin: 0; color: #dce9f9; }
+.eyebrow { margin: 0 0 7px; color: #bdd4ed; font-size: 10px; font-weight: 700; letter-spacing: 1.7px; }
+.badge { padding: 8px 13px; border-radius: 20px; color: #194e83; background: white; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.content { width: min(1160px, calc(100% - 48px)); margin: 34px auto 48px; }
+.publicHeading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.publicHeading h2, .panel h2 { margin: 0 0 5px; color: #1e497a; font: 700 22px Georgia, serif; }
+.publicHeading p { margin: 0; color: #65738a; font-size: 14px; }
+.eventGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.eventCard, .panel { border: 1px solid #e4e5e8; border-radius: 15px; background: white; box-shadow: 0 3px 12px #173e710d; }
+.eventCard { display: flex; align-items: flex-start; gap: 16px; padding: 20px; }
+.dateChip { display: grid; place-items: center; flex: none; width: 54px; height: 58px; border-radius: 12px; color: #194e83; background: #e8eef7; line-height: 1.1; }
+.dateChip span { font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.dateChip strong { font: 700 22px Georgia, serif; }
+.eventInfo { min-width: 0; flex: 1; }
+.eventInfo h3 { margin: 0 0 7px; color: #1e497a; font: 700 18px Georgia, serif; }
+.eventInfo p { margin: 0; color: #536176; font-size: 14px; line-height: 1.6; }
+.eventInfo .meta { margin-bottom: 7px; color: #65738a; font-size: 13px; }
+.adminLayout { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); align-items: start; gap: 20px; }
+.panel { padding: 20px; }
+.panel h2 { font-size: 19px; }
+.form { display: grid; gap: 13px; }
+.form label { display: grid; gap: 5px; color: #43516a; font-size: 13px; font-weight: 600; }
+.form input, .form textarea { box-sizing: border-box; width: 100%; padding: 10px 11px; border: 1px solid #dfe3ea; border-radius: 8px; color: #273951; background: #fffefa; font: inherit; font-size: 14px; }
+.form input:focus, .form textarea:focus { outline: 2px solid #9bbbe0; border-color: #1761a0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.primaryButton, .secondaryButton, .dangerButton { display: inline-flex; align-items: center; justify-content: center; padding: 9px 13px; border: 1px solid transparent; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.primaryButton { color: white; background: #1761a0; }
+.primaryButton:hover { background: #153b70; }
+.secondaryButton { border-color: #cdd8e5; color: #194e83; background: white; }
+.secondaryButton:hover { background: #eef4fb; }
+.dangerButton { border-color: #e6b9b5; color: #a93226; background: white; }
+.dangerButton:hover { background: #fff2f0; }
+.error { margin: 0; color: #a93226; font-size: 13px; }
+.adminList { margin: 0; padding: 0; list-style: none; }
+.adminItem { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #edf0f3; }
+.adminItem:first-child { padding-top: 0; }
+.adminItem:last-child { padding-bottom: 0; border-bottom: 0; }
+.adminItem .dateChip { width: 46px; height: 50px; }
+.adminItem .dateChip strong { font-size: 19px; }
+.adminItem .eventInfo h3 { font-size: 16px; }
+.adminItem .eventInfo p { font-size: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.empty { padding: 30px 20px; border: 1px dashed #cdd8e5; border-radius: 12px; color: #65738a; text-align: center; }
+
+@media (max-width: 820px) {
+  .eventGrid, .adminLayout { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; }
+}
+
+@media (max-width: 560px) {
+  .banner, .publicHeading { align-items: flex-start; flex-direction: column; }
+  .content { width: min(100% - 28px, 1160px); margin-top: 22px; }
+  .eventCard { padding: 15px; }
+  .adminItem { align-items: flex-start; flex-wrap: wrap; }
+  .actions { width: 100%; flex-direction: row; padding-left: 58px; }
+  .row { grid-template-columns: 1fr; }
+}

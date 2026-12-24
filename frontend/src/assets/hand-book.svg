@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Une main tient un livre ouvert</title>
+  <desc id="desc">Illustration simple en bleu et turquoise pour les groupes de lecture Book Club.</desc>
+  <path d="M29 157c20-12 38-18 57-17 13 1 23 7 35 7 13 0 23-7 37-7 19 0 38 6 54 17v15H29v-15Z" fill="#E7F0F6"/>
+  <path d="M39 57c25-10 50-8 79 8v67c-28-14-53-16-79-6V57Z" fill="#fff" stroke="#1B5B91" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M119 65c27-16 53-18 80-8v69c-27-10-52-8-80 6V65Z" fill="#F7FCFF" stroke="#1B5B91" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M119 65v67M53 74c15-4 28-3 42 1m-42 11c15-4 28-3 42 1m42-11c14-4 27-5 42-1m-42 12c14-4 27-5 42-1" stroke="#55AEB1" stroke-width="4" stroke-linecap="round"/>
+  <path d="M78 154c-7-11-13-19-22-27-6-6-14-14-13-21 1-7 9-8 15-2l16 15-2-42c0-8 5-13 11-12 6 1 8 6 8 12l3 28c2-6 6-9 11-8 5 1 7 5 7 10 4-5 9-6 13-3 4 3 4 7 3 12 5-3 10-1 12 3 4 7-3 20-8 30l-7 14H78Z" fill="#F3B5A2" stroke="#1B5B91" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m99 99 1 20m20-10-2 16m18-7-4 13" stroke="#D68E82" stroke-width="3" stroke-linecap="round"/>
+  <path d="M70 153h76l-6 20H76l-6-20Z" fill="#3487C1" stroke="#1B5B91" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m31 42 7-11 7 11-7 11-7-11Zm171 103 5-8 5 8-5 8-5-8Z" fill="#D9A45B"/>
+</svg>
