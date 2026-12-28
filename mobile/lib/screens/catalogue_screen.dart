@@ -11,11 +11,13 @@ class CatalogueScreen extends StatefulWidget {
   const CatalogueScreen({
     required this.repository,
     this.canReview = true,
+    this.isAdmin = false,
     super.key,
   });
 
   final BookClubRepository repository;
   final bool canReview;
+  final bool isAdmin;
 
   @override
   State<CatalogueScreen> createState() => _CatalogueScreenState();
@@ -49,17 +51,22 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
       _error = null;
     });
     try {
-      final booksFuture = widget.repository.catalogue();
-      final favoritesFuture = widget.repository.favorites();
-      final statusesFuture = widget.repository.readingStatuses();
-      await Future.wait<Object?>([
-        booksFuture,
-        favoritesFuture,
-        statusesFuture,
-      ]);
-      final books = await booksFuture;
-      final favorites = await favoritesFuture;
-      final statuses = await statusesFuture;
+      // The catalogue is public. Favorite and reading-status endpoints belong
+      // to reader accounts, so requesting them as an admin would hide the
+      // successfully fetched catalogue behind a 403 response.
+      final books = await widget.repository.catalogue();
+      final favoritesAndStatuses = widget.isAdmin
+          ? null
+          : await Future.wait<Object?>([
+              widget.repository.favorites(),
+              widget.repository.readingStatuses(),
+            ]);
+      final favorites = favoritesAndStatuses == null
+          ? const <Book>[]
+          : favoritesAndStatuses[0] as List<Book>;
+      final statuses = favoritesAndStatuses == null
+          ? <int, ReadingStatus>{}
+          : favoritesAndStatuses[1] as Map<int, ReadingStatus>;
       if (!mounted) return;
       setState(() {
         _books = books;
@@ -164,8 +171,10 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'LA BIBLIOTHÈQUE DE LA COMMUNAUTÉ',
+                Text(
+                  widget.isAdmin
+                      ? 'CATALOGUE DE LA COMMUNAUTÉ'
+                      : 'LA BIBLIOTHÈQUE DE LA COMMUNAUTÉ',
                   style: TextStyle(
                     color: Color(0xFFFFD889),
                     fontSize: 10,
@@ -174,8 +183,10 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Une histoire à découvrir.',
+                Text(
+                  widget.isAdmin
+                      ? 'Explorez les livres partagés.'
+                      : 'Une histoire à découvrir.',
                   style: TextStyle(
                     fontFamily: 'serif',
                     color: Color(0xFFFFFCF6),
@@ -185,19 +196,27 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${_books.length} livre${_books.length == 1 ? '' : 's'} partagé${_books.length == 1 ? '' : 's'} par les lecteurs',
+                  '${_books.length} titre${_books.length == 1 ? '' : 's'} validé${_books.length == 1 ? '' : 's'} et disponible${_books.length == 1 ? '' : 's'} dans la bibliothèque',
                   style: const TextStyle(color: Color(0xFFE1EEE8)),
                 ),
-                const SizedBox(height: 10),
-                OutlinedButton.icon(
-                  onPressed: _addBook,
-                  icon: const Icon(Icons.add, size: 19),
-                  label: const Text('Ajouter un livre'),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFFFFFCF6),
-                    side: const BorderSide(color: Color(0x99FFFFF6)),
+                if (!widget.isAdmin) ...[
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: _addBook,
+                    icon: const Icon(Icons.add, size: 19),
+                    label: const Text('Ajouter un livre'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFFFFFCF6),
+                      side: const BorderSide(color: Color(0x99FFFFF6)),
+                    ),
                   ),
-                ),
+                ] else ...[
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Retrouvez les ouvrages publiés et ouvrez leur fiche pour consulter les détails et les avis.',
+                    style: TextStyle(color: Color(0xFFE1EEE8), height: 1.35),
+                  ),
+                ],
               ],
             ),
           ),
@@ -211,6 +230,28 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
             ),
           ),
           const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  query.isEmpty ? 'À parcourir' : 'Résultats de recherche',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontFamily: 'serif',
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF16324F),
+                  ),
+                ),
+              ),
+              if (!_loading && _error == null && visible.isNotEmpty)
+                Text(
+                  '${visible.length} livre${visible.length == 1 ? '' : 's'}',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: const Color(0xFF28766F),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+            ],
+          ),
           if (_loading)
             const Padding(
               padding: EdgeInsets.only(top: 55),
@@ -225,22 +266,15 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
               message: 'Essayez un autre titre ou auteur.',
             )
           else ...[
-            Text(
-              'À parcourir',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontFamily: 'serif',
-                fontWeight: FontWeight.w700,
-                color: const Color(0xFF16324F),
-              ),
-            ),
             const SizedBox(height: 10),
             for (final book in visible) ...[
               BookCard(
                 book: book,
                 isFavorite: _favoriteIds.contains(book.id),
-                onFavorite: () => _toggleFavorite(book),
+                onFavorite: widget.isAdmin ? null : () => _toggleFavorite(book),
                 readingStatus: _readingStatuses[book.id],
-                onReadingStatusChanged: book.validationStatus == 'VALIDE'
+                onReadingStatusChanged:
+                    !widget.isAdmin && book.validationStatus == 'VALIDE'
                     ? (status) => _setReadingStatus(book, status)
                     : null,
                 statusBusy: _statusBusyIds.contains(book.id),

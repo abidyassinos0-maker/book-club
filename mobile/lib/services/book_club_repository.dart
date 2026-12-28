@@ -193,6 +193,10 @@ class BookClubRepository {
     await _api.delete('/api/lecteurs/me/livres/$bookId');
   }
 
+  Future<void> deleteBookAsAdmin(int bookId) async {
+    await _api.delete('/api/admin/livres/$bookId');
+  }
+
   Future<void> setReadingStatus(int bookId, ReadingStatus status) async {
     await _api.put(
       '/api/lecteurs/me/livres/$bookId/statut-lecture',

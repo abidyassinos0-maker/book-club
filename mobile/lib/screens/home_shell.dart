@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/book_club_repository.dart';
 import '../models/book_club_models.dart';
 import 'catalogue_screen.dart';
+import 'admin_books_screen.dart';
 import 'accounts_screen.dart';
 import 'book_validation_screen.dart';
 import 'favorites_screen.dart';
@@ -39,26 +40,85 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
-      CatalogueScreen(
-        repository: widget.repository,
-        canReview: !widget.user.role.toUpperCase().contains('ADMIN'),
-      ),
-      FavoritesScreen(repository: widget.repository),
-      GroupsScreen(repository: widget.repository),
-      EventsScreen(
-        repository: widget.repository,
-        isAdmin: widget.user.role.toUpperCase().contains('ADMIN'),
-      ),
-      MyReviewsScreen(repository: widget.repository),
-    ];
-    final titles = [
-      'Bibliothèque',
-      'Mes favoris',
-      'Groupes',
-      'Événements',
-      'Mes avis',
-    ];
+    final isAdmin = widget.user.role.toUpperCase().contains('ADMIN');
+    final pages = isAdmin
+        ? [
+            CatalogueScreen(
+              repository: widget.repository,
+              canReview: false,
+              isAdmin: true,
+            ),
+            EventsScreen(repository: widget.repository, isAdmin: true),
+            AdminBooksScreen(repository: widget.repository),
+            BookValidationScreen(repository: widget.repository),
+            AccountsScreen(
+              repository: widget.repository,
+              currentUser: widget.user,
+            ),
+          ]
+        : [
+            CatalogueScreen(repository: widget.repository),
+            FavoritesScreen(repository: widget.repository),
+            GroupsScreen(repository: widget.repository),
+            EventsScreen(repository: widget.repository, isAdmin: false),
+            MyReviewsScreen(repository: widget.repository),
+          ];
+    final destinations = isAdmin
+        ? const [
+            NavigationDestination(
+              icon: Icon(Icons.auto_stories_outlined),
+              selectedIcon: Icon(Icons.auto_stories),
+              label: 'Livres',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.event_outlined),
+              selectedIcon: Icon(Icons.event),
+              label: 'Événements',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.library_books_outlined),
+              selectedIcon: Icon(Icons.library_books),
+              label: 'Gérer les livres',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.fact_check_outlined),
+              selectedIcon: Icon(Icons.fact_check),
+              label: 'À valider',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.manage_accounts_outlined),
+              selectedIcon: Icon(Icons.manage_accounts),
+              label: 'Comptes',
+            ),
+          ]
+        : const [
+            NavigationDestination(
+              icon: Icon(Icons.auto_stories_outlined),
+              selectedIcon: Icon(Icons.auto_stories),
+              label: 'Livres',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.favorite_border),
+              selectedIcon: Icon(Icons.favorite),
+              label: 'Favoris',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.groups_outlined),
+              selectedIcon: Icon(Icons.groups),
+              label: 'Groupes',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.event_outlined),
+              selectedIcon: Icon(Icons.event),
+              label: 'Événements',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.rate_review_outlined),
+              selectedIcon: Icon(Icons.rate_review),
+              label: 'Mes avis',
+            ),
+          ];
+    final titles = destinations.map((item) => item.label).toList();
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -76,7 +136,7 @@ class _HomeShellState extends State<HomeShell> {
               if (value == 'theme') {
                 widget.onDarkModeChanged(!widget.isDarkMode);
               }
-              if (value == 'myBooks') {
+              if (value == 'myBooks' && !isAdmin) {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) =>
@@ -92,24 +152,6 @@ class _HomeShellState extends State<HomeShell> {
                       user: widget.user,
                       onUpdated: widget.onUserUpdated,
                     ),
-                  ),
-                );
-              }
-              if (value == 'accounts') {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => AccountsScreen(
-                      repository: widget.repository,
-                      currentUser: widget.user,
-                    ),
-                  ),
-                );
-              }
-              if (value == 'validation') {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        BookValidationScreen(repository: widget.repository),
                   ),
                 );
               }
@@ -144,14 +186,6 @@ class _HomeShellState extends State<HomeShell> {
                   title: Text('Mon profil'),
                 ),
               ),
-              const PopupMenuItem<String>(
-                value: 'myBooks',
-                child: ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.menu_book_outlined),
-                  title: Text('Mes livres'),
-                ),
-              ),
               PopupMenuItem<String>(
                 value: 'theme',
                 child: ListTile(
@@ -164,25 +198,15 @@ class _HomeShellState extends State<HomeShell> {
                   title: Text(widget.isDarkMode ? 'Mode clair' : 'Mode sombre'),
                 ),
               ),
-              if (widget.user.role.toUpperCase().contains('ADMIN')) ...[
-                const PopupMenuDivider(),
+              if (!isAdmin)
                 const PopupMenuItem<String>(
-                  value: 'accounts',
+                  value: 'myBooks',
                   child: ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.group_outlined),
-                    title: Text('Gestion des comptes'),
+                    leading: Icon(Icons.menu_book_outlined),
+                    title: Text('Mes livres'),
                   ),
                 ),
-                const PopupMenuItem<String>(
-                  value: 'validation',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.fact_check_outlined),
-                    title: Text('Valider les livres'),
-                  ),
-                ),
-              ],
               const PopupMenuItem<String>(
                 value: 'logout',
                 child: ListTile(
@@ -216,33 +240,7 @@ class _HomeShellState extends State<HomeShell> {
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) =>
             setState(() => _selectedIndex = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.auto_stories_outlined),
-            selectedIcon: Icon(Icons.auto_stories),
-            label: 'Livres',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.favorite_border),
-            selectedIcon: Icon(Icons.favorite),
-            label: 'Favoris',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.groups_outlined),
-            selectedIcon: Icon(Icons.groups),
-            label: 'Groupes',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.event_outlined),
-            selectedIcon: Icon(Icons.event),
-            label: 'Événements',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.rate_review_outlined),
-            selectedIcon: Icon(Icons.rate_review),
-            label: 'Mes avis',
-          ),
-        ],
+        destinations: destinations,
       ),
     );
   }
