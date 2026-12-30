@@ -22,7 +22,6 @@ import tn.isgb.bookclub.repository.EvenementRepository;
 import tn.isgb.bookclub.repository.LivreRepository;
 
 /** Logique métier des opérations sur les favoris. */
-// Même organisation que les services todoList : @Service et dépendances injectées avec @Autowired.
 @Service
 public class FavoriService {
 
@@ -45,7 +44,6 @@ public class FavoriService {
             throw new EntityNotFoundException("Lecteur introuvable : " + lecteurId);
         }
 
-        // DTO Book Club : contrairement au todoList, on ne renvoie pas l'entité liée directement à l'API.
         return favoriRepository.findByLecteurIdAvecLivre(lecteurId).stream()
                 .map(favori -> new LivreFavoriDto(
                         favori.getLivre().getId(),

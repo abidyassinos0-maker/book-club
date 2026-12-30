@@ -10,7 +10,6 @@ import tn.isgb.bookclub.model.Livre;
 import tn.isgb.bookclub.model.StatutLivre;
 
 /** Accès aux données des livres. */
-// Même structure que UserRepository/TaskRepository du projet todoList, adaptée à l'entité Livre.
 @Repository
 public interface LivreRepository extends JpaRepository<Livre, Long> {
 

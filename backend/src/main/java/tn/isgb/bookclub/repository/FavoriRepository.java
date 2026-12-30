@@ -12,7 +12,6 @@ import org.springframework.stereotype.Repository;
 import tn.isgb.bookclub.model.Favori;
 
 /** Accès aux données des favoris lecteur-livre. */
-// Même principe que TaskRepository/UserRepository dans le projet todoList : JpaRepository + requêtes déclarées.
 @Repository
 public interface FavoriRepository extends JpaRepository<Favori, Long> {
 

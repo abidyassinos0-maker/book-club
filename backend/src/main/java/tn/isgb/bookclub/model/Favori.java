@@ -46,7 +46,7 @@ public class Favori {
     @Column(name = "date_ajout", nullable = false)
     private LocalDateTime dateAjout;
 
-    /** Initialise la date lors de la première sauvegarde, comme dateCreation dans Task du todoList. */
+    /** Initialise la date lors de la première sauvegarde. */
     @PrePersist
     private void initialiserDateAjout() {
         if (dateAjout == null) {
