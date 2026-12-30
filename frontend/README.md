@@ -1,9 +1,24 @@
-# Frontend — Mohamed Bouaziz
+# Book Club web application
 
-Snapshots for BOOK-34 / US-17 and BOOK-36 / US-09.
+This folder contains the active React and Vite web client. It communicates with the shared Spring Boot API in `../backend`; it does not contain a separate backend or database.
 
-- Submitted-book validation: `src/pages/BookValidationPage.jsx` and its stylesheet.
-- Rating a book: the rating form is in `src/pages/BookDetailPage.jsx`; `src/App.jsx` connects the detail screen to app state and refreshes displayed rating data.
-- `src/components/BookCard.jsx` and `src/components/BookCover.jsx` display book and rating information. `src/data/api.js` and the app stylesheet are shared support files.
+## Run locally
 
-These are snapshots copied from the main frontend for team review and division of work, not a standalone Vite project.
+Start the backend first, then run these commands from this folder:
+
+```powershell
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite, usually `http://localhost:5173`. The client uses `http://localhost:8080` as its API address by default. Set `VITE_API_URL` before running Vite to use another API address.
+
+## Main source folders
+
+- `src/pages/` — catalogue, account, book, event, group, and administration screens.
+- `src/components/` — shared UI components, including book cards, covers, and the PDF reader.
+- `src/auth/` — sign-in and guest-access components.
+- `src/data/` — API client and data mapping helpers.
+- `src/event-books/` — book selection and display components used by event screens.
+
+The app entry point is `src/main.jsx`; `src/App.jsx` coordinates the main application screens and state.
