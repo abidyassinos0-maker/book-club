@@ -13,7 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import tn.isgb.bookclub.exception.RequeteInvalideException;
 
-/** Stores small book-cover images as files; PostgreSQL keeps only their public URL. */
+/** Validates uploaded book covers and retains helpers for legacy disk files. */
 @Service
 public class CouvertureLivreStorageService {
 
@@ -32,28 +32,43 @@ public class CouvertureLivreStorageService {
     }
 
     public String store(MultipartFile file) {
+        try {
+            ValidatedUpload upload = validerEtLire(file);
+            if (upload == null) return null;
+            String extension = MIME_EXTENSIONS.get(upload.contentType());
+            Files.createDirectories(directory);
+            String filename = UUID.randomUUID() + "." + extension;
+            Files.write(directory.resolve(filename), upload.bytes());
+            return PUBLIC_PREFIX + filename;
+        } catch (IOException exception) {
+            throw new IllegalStateException("La couverture ne peut pas être enregistrée.", exception);
+        }
+    }
+
+    public ValidatedUpload validerEtLire(MultipartFile file) throws IOException {
         if (file == null || file.isEmpty()) return null;
         if (file.getSize() > MAX_SIZE_BYTES) {
             throw new RequeteInvalideException("L’image de couverture ne doit pas dépasser 4 Mo.");
         }
         String contentType = file.getContentType();
-        String extension = contentType == null ? null : MIME_EXTENSIONS.get(contentType.toLowerCase(java.util.Locale.ROOT));
+        String normalizedType = contentType == null ? null : contentType.toLowerCase(java.util.Locale.ROOT);
+        String extension = normalizedType == null ? null : MIME_EXTENSIONS.get(normalizedType);
         if (extension == null) {
             throw new RequeteInvalideException("Formats acceptés : JPG, PNG et WebP.");
         }
-
-        try {
-            byte[] content = file.getBytes();
-            if (!matchesImageSignature(content, extension)) {
-                throw new RequeteInvalideException("Le fichier envoyé ne correspond pas à une image valide.");
-            }
-            Files.createDirectories(directory);
-            String filename = UUID.randomUUID() + "." + extension;
-            Files.write(directory.resolve(filename), content);
-            return PUBLIC_PREFIX + filename;
-        } catch (IOException exception) {
-            throw new IllegalStateException("La couverture ne peut pas être enregistrée.", exception);
+        byte[] content = file.getBytes();
+        if (!matchesImageSignature(content, extension)) {
+            throw new RequeteInvalideException("Le fichier envoyé ne correspond pas à une image valide.");
         }
+        return new ValidatedUpload(content, normalizedType);
+    }
+
+    public Path resolvePublicUrl(String publicUrl) {
+        if (publicUrl == null || !publicUrl.startsWith(PUBLIC_PREFIX)) return null;
+        String filename = publicUrl.substring(PUBLIC_PREFIX.length());
+        if (filename.isBlank() || filename.contains("/") || filename.contains("\\")) return null;
+        Path resolved = directory.resolve(filename).normalize();
+        return resolved.startsWith(directory) ? resolved : null;
     }
 
     public void delete(String publicUrl) {

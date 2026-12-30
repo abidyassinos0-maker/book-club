@@ -10,7 +10,7 @@ Book Club is a reading-community application with a React web client, a Flutter 
 - `docs/` — shared project documentation and API specifications.
 - `pgadmin.sql` — PostgreSQL setup material.
 
-Uploaded book covers and PDFs are stored locally by the backend under `backend/uploads/` and are not committed to Git. A fresh database also starts without the users and book records from a developer’s local database.
+Book cover images and PDF bytes are stored in PostgreSQL in a separate `livre_fichier` table, keeping large media out of catalogue queries. On startup, the backend copies matching legacy files from `backend/uploads/` into PostgreSQL and leaves the source files in place as a backup. This backfill can only migrate files available on the machine running the backend; it does not transfer files from another developer’s computer. A fresh database also starts without the users and book records from a developer’s local database.
 
 The `main` branch contains the current application. Member contribution snapshots are kept on the backup branch `backup-before-remove-contributions-2026-12-30`.
 

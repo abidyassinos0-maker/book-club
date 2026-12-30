@@ -32,3 +32,18 @@ reader/book pair in PostgreSQL; a book without a saved status is shown as
   `{"statut":"A_LIRE"}`, `{"statut":"EN_COURS"}`, or
   `{"statut":"TERMINE"}` and creates or updates that reader's status.
 - Only validated books can receive a reading status.
+
+## Book covers and PDFs
+
+New cover images and PDF uploads are stored as PostgreSQL `BYTEA` values in the
+separate `livre_fichier` table. The `livre` table keeps book metadata and a
+boolean indicating whether a PDF exists. Existing API URLs remain available:
+cover images use `/api/livres/{id}/couverture`, and validated PDFs use
+`/api/livres/{id}/contenu`.
+
+At startup, the backend copies legacy files into PostgreSQL when the matching
+book record and file are both present. It keeps the original disk files under
+`uploads/book-covers/` and `uploads/book-files/` as a backup. This migration
+only sees files on the backend host, so copy any needed legacy upload directory
+to that host before starting the upgraded backend. Missing legacy files are
+left as references and are not silently fabricated.

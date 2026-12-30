@@ -119,6 +119,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/livres").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/livres/*/avis").permitAll()
                         .requestMatchers(HttpMethod.GET, "/uploads/book-covers/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/livres/*/couverture").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/livres/*/contenu").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/evenements").permitAll()
                         .requestMatchers("/api/users/me", "/api/users/me/**").authenticated()

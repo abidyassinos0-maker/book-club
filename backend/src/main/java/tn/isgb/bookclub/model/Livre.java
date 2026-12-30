@@ -54,6 +54,9 @@ public class Livre {
     @JsonIgnore
     private String contenuPdfNom;
 
+    @Column(name = "contenu_pdf_present", nullable = false)
+    private boolean contenuPdfPresent;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "lecteur_id", nullable = false)
     private Lecteur lecteur;
@@ -78,8 +81,9 @@ public class Livre {
         }
     }
 
-    /** Public reader route; the random disk filename is never exposed in the API. */
+    /** Public reader route; the PDF bytes are stored separately from catalogue metadata. */
     public String getContenuPdfUrl() {
-        return contenuPdfNom == null || id == null ? null : "/api/livres/" + id + "/contenu";
+        return (!contenuPdfPresent && contenuPdfNom == null) || id == null
+                ? null : "/api/livres/" + id + "/contenu";
     }
 }

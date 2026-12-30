@@ -20,6 +20,7 @@ import tn.isgb.bookclub.repository.AvisRepository;
 import tn.isgb.bookclub.repository.LectureRepository;
 import tn.isgb.bookclub.repository.LecteurRepository;
 import tn.isgb.bookclub.repository.LivreRepository;
+import tn.isgb.bookclub.repository.LivreMediaRepository;
 import tn.isgb.bookclub.repository.EvenementRepository;
 
 /** Logique métier pour soumettre, modifier et supprimer ses propres livres. */
@@ -50,6 +51,9 @@ public class LivreGestionService {
     @Autowired
     private FichierLivreStorageService fichierStorage;
 
+    @Autowired
+    private LivreMediaRepository mediaRepository;
+
     /** Retourne les livres d'un lecteur, y compris ceux qui attendent une décision. */
     @Transactional(readOnly = true)
     public List<LivreDto> consulterMesLivres(Long lecteurId) {
@@ -75,13 +79,23 @@ public class LivreGestionService {
         verifierLecteurExiste(lecteurId);
         verifierRequete(requete);
 
+        ValidatedUpload couvertureValidee = validerCouverture(couverture);
+        ValidatedUpload pdfValide = validerPdf(contenuPdf);
+
         Livre livre = new Livre();
         appliquerRequete(livre, requete);
-        livre.setCouvertureUrl(couvertureStorage.store(couverture));
-        livre.setContenuPdfNom(fichierStorage.store(contenuPdf));
         livre.setLecteur(lecteurRepository.getReferenceById(lecteurId));
         livre.setStatut(StatutLivre.EN_ATTENTE);
 
+        livre = livreRepository.save(livre);
+        if (couvertureValidee != null) {
+            mediaRepository.enregistrerCouverture(livre.getId(), couvertureValidee.bytes(), couvertureValidee.contentType());
+            livre.setCouvertureUrl("/api/livres/" + livre.getId() + "/couverture");
+        }
+        if (pdfValide != null) {
+            mediaRepository.enregistrerPdf(livre.getId(), pdfValide.bytes());
+            livre.setContenuPdfPresent(true);
+        }
         return convertirEnDto(livreRepository.save(livre));
     }
 
@@ -102,26 +116,21 @@ public class LivreGestionService {
         Livre livre = rechercherLivre(livreId);
         verifierProprietaire(livre, lecteurId);
 
-        String ancienneCouverture = livre.getCouvertureUrl();
-        String ancienContenuPdf = livre.getContenuPdfNom();
+        ValidatedUpload couvertureValidee = validerCouverture(couverture);
+        ValidatedUpload pdfValide = validerPdf(contenuPdf);
         appliquerRequete(livre, requete);
-        if (couverture != null && !couverture.isEmpty()) {
-            livre.setCouvertureUrl(couvertureStorage.store(couverture));
+        if (couvertureValidee != null) {
+            mediaRepository.enregistrerCouverture(livreId, couvertureValidee.bytes(), couvertureValidee.contentType());
+            livre.setCouvertureUrl("/api/livres/" + livreId + "/couverture");
         }
-        if (contenuPdf != null && !contenuPdf.isEmpty()) {
-            livre.setContenuPdfNom(fichierStorage.store(contenuPdf));
+        if (pdfValide != null) {
+            mediaRepository.enregistrerPdf(livreId, pdfValide.bytes());
+            livre.setContenuPdfPresent(true);
         }
         livre.setStatut(StatutLivre.EN_ATTENTE);
         livre.setDateSoumission(LocalDateTime.now());
 
-        LivreDto resultat = convertirEnDto(livreRepository.save(livre));
-        if (!java.util.Objects.equals(ancienneCouverture, livre.getCouvertureUrl())) {
-            couvertureStorage.delete(ancienneCouverture);
-        }
-        if (!java.util.Objects.equals(ancienContenuPdf, livre.getContenuPdfNom())) {
-            fichierStorage.delete(ancienContenuPdf);
-        }
-        return resultat;
+        return convertirEnDto(livreRepository.save(livre));
     }
 
     /** Supprime le livre du lecteur et les favoris qui lui sont associés. */
@@ -132,12 +141,8 @@ public class LivreGestionService {
 
         favoriRepository.deleteByLivre_Id(livreId);
         lectureRepository.deleteByLivre_Id(livreId);
-        String couverture = livre.getCouvertureUrl();
-        String contenuPdf = livre.getContenuPdfNom();
         evenementRepository.retirerLivreDesEvenements(livreId);
         livreRepository.delete(livre);
-        couvertureStorage.delete(couverture);
-        fichierStorage.delete(contenuPdf);
     }
 
     /** Allows an administrator to remove any catalogue or pending book and its dependent records. */
@@ -147,12 +152,8 @@ public class LivreGestionService {
         favoriRepository.deleteByLivre_Id(livreId);
         lectureRepository.deleteByLivre_Id(livreId);
         avisRepository.deleteByLivre_Id(livreId);
-        String couverture = livre.getCouvertureUrl();
-        String contenuPdf = livre.getContenuPdfNom();
         evenementRepository.retirerLivreDesEvenements(livreId);
         livreRepository.delete(livre);
-        couvertureStorage.delete(couverture);
-        fichierStorage.delete(contenuPdf);
     }
 
     private void verifierLecteurExiste(Long lecteurId) {
@@ -201,6 +202,22 @@ public class LivreGestionService {
 
     private boolean estVide(String valeur) {
         return valeur == null || valeur.isBlank();
+    }
+
+    private ValidatedUpload validerCouverture(MultipartFile file) {
+        try {
+            return couvertureStorage.validerEtLire(file);
+        } catch (java.io.IOException exception) {
+            throw new IllegalStateException("La couverture ne peut pas être lue.", exception);
+        }
+    }
+
+    private ValidatedUpload validerPdf(MultipartFile file) {
+        try {
+            return fichierStorage.validerEtLire(file);
+        } catch (java.io.IOException exception) {
+            throw new IllegalStateException("Le fichier PDF ne peut pas être lu.", exception);
+        }
     }
 
     private void appliquerRequete(Livre livre, LivreRequest requete) {
